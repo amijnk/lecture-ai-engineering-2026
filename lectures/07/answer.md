@@ -4,20 +4,68 @@
 
 <!-- アカウント ID・メールアドレス・トークン・パスワード・画面の URL は書かないでください。`aws sts get-caller-identity` の `Arn` にはメールアドレスが含まれるので貼りません。plan は、problem.md の STEP 3 の手順 5 のコマンド（`terraform show -no-color day7.tfplan | sed ...`）の結果から貼ります。終わらなかった STEP は、空欄のままでかまいません。 -->
 
-- STEP 3 の plan の最後の行：
+- STEP 3 の plan の最後の行：  Plan: 36 to add, 0 to change, 0 to destroy.
 - STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：
 
 ```text
+# aws_lambda_function.chat will be created
+  + resource "aws_lambda_function" "chat" {
+      + architectures                  = (known after apply)
+      + arn                            = (known after apply)
+      + code_sha256                    = (known after apply)
+      + filename                       = "./.build/chat_lambda.zip"
+      + function_name                  = "simplechat-chat"
+      + handler                        = "index.lambda_handler"
+      + id                             = (known after apply)
+      + invoke_arn                     = (known after apply)
+      + last_modified                  = (known after apply)
+      + memory_size                    = 128
+      + package_type                   = "Zip"
+      + publish                        = false
+      + qualified_arn                  = (known after apply)
+      + qualified_invoke_arn           = (known after apply)
+      + region                         = "us-east-1"
+      + reserved_concurrent_executions = -1
+      + response_streaming_invoke_arn  = (known after apply)
+      + role                           = (known after apply)
+      + runtime                        = "python3.14"
+      + signing_job_arn                = (known after apply)
+      + signing_profile_version_arn    = (known after apply)
+      + skip_destroy                   = false
+      + source_code_hash               = "97za2F2JQ5p2DkQFhVZZKgsRebHPG5rElraaqnXIPoM="
+      + source_code_size               = (known after apply)
+      + tags_all                       = {
+          + "Environment" = "Dev"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "simplechat"
+        }
+      + timeout                        = 30
+      + version                        = (known after apply)
 
+      + environment {
+          + variables = {
+              + "MODEL_ID"                = "us.amazon.nova-lite-v1:0"
+              + "SHARED_BEDROCK_ROLE_ARN" = "arn:aws:iam::<ACCOUNT_ID>:role/simplechat-shared-bedrock"
+            }
+        }
+
+      + ephemeral_storage (known after apply)
+
+      + logging_config (known after apply)
+
+      + tracing_config (known after apply)
+    }
 ```
 
-- STEP 4 の apply の最後の行：
-- STEP 4 の `cloudfront_distribution_id`：
-- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：
+- STEP 4 の apply の最後の行： Apply complete! Resources: 36 added, 0 changed, 0 destroyed.
+- STEP 4 の `cloudfront_distribution_id`：E35F3V7J9SSX41
+- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：HTTP/2 401 
 - STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
 
 ```text
-
+2026-12-11T17:56:36.828000+00:00 2026/12/11/[$LATEST]da6579fc6ece4dc4910aa80f838e9cde Using model: us.amazon.nova-lite-v1:0
+2026-12-11T17:56:39.124000+00:00 2026/12/11/[$LATEST]da6579fc6ece4dc4910aa80f838e9cde Bedrock response: {"output": {"message": {"content": [{"text": "あなたが現在取り組んでいるプロジェクトや状況に応じて、次に何をすべきかは異なります。しかし、一般的には以下のようなステップを試みることができます：\n\n1. **目標を再確認する**:\n   - 何を達成したいのか、具体的な目標は何かを明確にします。\n\n2. **計画を立てる**:\n   - 目標を達成するための具体的なステップを書き出します。\n   - 優先順位をつけ、一つずつ取り組んでいくようにします。\n\n3. **必要な情報やリソースを集める**:\n   - 目標達成に必要な情報やリソースが何かをリストアップします。\n   - 必要な情報やツールがない場合は、調べるか調達します。\n\n4. **行動に移す**:\n   - 計画に基づいて、一つずつ行動を起こしていきます。\n   - 途中で困難に直面しても、柔軟に対応できるようにします。\n\n5. **進捗を確認する**:\n   - 定期的に進捗を確認し、目標に近づいているかをチェックします。\n   - 必要に応じて計画を修正します。\n\n6. **フィードバックを得る**:\n   - 他の人からのフィードバックを求めることで、新たな視点を得ることができます。\n   - 自分では気づかなかった問題点や改善点を見つけることができます。\n\n具体的な状況やプロジェクトがわかれば、より詳細なアドバイスができるかもしれません。何か特別に取り組んでいるプロジェクトや目標があれば、教えてください。"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 11, "outputTokens": 347, "totalTokens": 358, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-12-11T17:56:39.128000+00:00 2026/12/11/[$LATEST]da6579fc6ece4dc4910aa80f838e9cde REPORT RequestId: 36bd5ce2-e524-4d7d-bd62-d3e2322e8222 Duration: 4242.89 ms    Billed Duration: 4642 ms        Memory Size: 128 MB     Max Memory Used: 90 MB       Init Duration: 398.55 ms
 ```
 
 - 気づき・疑問：
